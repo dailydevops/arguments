@@ -1,4 +1,4 @@
-namespace NetEvolve.Arguments.Analyser;
+﻿namespace NetEvolve.Arguments.Analyser;
 
 using System.Collections.Generic;
 using System.Linq;
