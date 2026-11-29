@@ -1,4 +1,4 @@
-namespace NetEvolve.Arguments.Analyser;
+﻿namespace NetEvolve.Arguments.Analyser;
 
 using System.Linq;
 using Microsoft.CodeAnalysis;
