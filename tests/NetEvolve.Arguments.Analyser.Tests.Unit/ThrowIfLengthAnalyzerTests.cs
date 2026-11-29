@@ -131,14 +131,14 @@ public sealed class ThrowIfLengthAnalyzerTests
     [Arguments("if (argument.Length > 100) throw new ArgumentException(\"too long\", nameof(argument));")]
     [Arguments(
         """
-            if (argument.Length > 100)
-            {
-                throw new ArgumentException(nameof(argument));
-            }
-            else
-            {
-            }
-            """
+        if (argument.Length > 100)
+        {
+            throw new ArgumentException(nameof(argument));
+        }
+        else
+        {
+        }
+        """
     )]
     public async Task Analyze_WhenConditionOrExceptionIsNotRecognized_DoesNotReportDiagnostic(
         string statement,

@@ -43,14 +43,14 @@ public sealed class ThrowIfEmptyGuidAnalyzerTests
     [Arguments("if (argument == Guid.NewGuid()) throw new ArgumentException(nameof(argument));")]
     [Arguments(
         """
-            if (argument == Guid.Empty)
-            {
-                throw new ArgumentException(nameof(argument));
-            }
-            else
-            {
-            }
-            """
+        if (argument == Guid.Empty)
+        {
+            throw new ArgumentException(nameof(argument));
+        }
+        else
+        {
+        }
+        """
     )]
     public async Task Analyze_WhenConditionOrExceptionIsNotRecognized_DoesNotReportDiagnostic(
         string statement,
