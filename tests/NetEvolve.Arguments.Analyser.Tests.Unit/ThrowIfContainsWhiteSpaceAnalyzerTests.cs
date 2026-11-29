@@ -126,14 +126,14 @@ public sealed class ThrowIfContainsWhiteSpaceAnalyzerTests
     [Arguments("if (argument.Where(c => c == ' ').Any()) throw new ArgumentException(nameof(argument));")]
     [Arguments(
         """
-            if (argument.Any(char.IsWhiteSpace))
-            {
-                throw new ArgumentException(nameof(argument));
-            }
-            else
-            {
-            }
-            """
+        if (argument.Any(char.IsWhiteSpace))
+        {
+            throw new ArgumentException(nameof(argument));
+        }
+        else
+        {
+        }
+        """
     )]
     public async Task Analyze_WhenConditionOrExceptionIsNotRecognized_DoesNotReportDiagnostic(
         string statement,

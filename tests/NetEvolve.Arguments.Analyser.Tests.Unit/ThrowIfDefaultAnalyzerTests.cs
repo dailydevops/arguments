@@ -46,14 +46,14 @@ public sealed class ThrowIfDefaultAnalyzerTests
     [Arguments("if (argument.Equals(1)) throw new ArgumentException(nameof(argument));")]
     [Arguments(
         """
-            if (argument.Equals(default))
-            {
-                throw new ArgumentException(nameof(argument));
-            }
-            else
-            {
-            }
-            """
+        if (argument.Equals(default))
+        {
+            throw new ArgumentException(nameof(argument));
+        }
+        else
+        {
+        }
+        """
     )]
     public async Task Analyze_WhenConditionOrExceptionIsNotRecognized_DoesNotReportDiagnostic(
         string statement,

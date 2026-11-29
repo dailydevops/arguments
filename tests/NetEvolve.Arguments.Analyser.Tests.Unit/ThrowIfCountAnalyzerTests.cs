@@ -101,14 +101,14 @@ public sealed class ThrowIfCountAnalyzerTests
     [Arguments("if (argument.Count > 100) throw new ArgumentException(\"too many\", nameof(argument));")]
     [Arguments(
         """
-            if (argument.Count > 100)
-            {
-                throw new ArgumentException(nameof(argument));
-            }
-            else
-            {
-            }
-            """
+        if (argument.Count > 100)
+        {
+            throw new ArgumentException(nameof(argument));
+        }
+        else
+        {
+        }
+        """
     )]
     public async Task Analyze_WhenConditionOrExceptionIsNotRecognized_DoesNotReportDiagnostic(
         string statement,
