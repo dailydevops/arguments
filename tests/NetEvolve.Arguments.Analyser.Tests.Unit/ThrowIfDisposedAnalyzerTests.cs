@@ -203,14 +203,14 @@ public sealed class ThrowIfDisposedAnalyzerTests
     [Arguments("if (_disposed) throw new ArgumentException(\"disposed\");")]
     [Arguments(
         """
-            if (_disposed)
-            {
-                throw new ObjectDisposedException(GetType().Name);
-            }
-            else
-            {
-            }
-            """
+        if (_disposed)
+        {
+            throw new ObjectDisposedException(GetType().Name);
+        }
+        else
+        {
+        }
+        """
     )]
     public async Task Analyze_WhenExceptionTypeOrShapeIsNotRecognized_DoesNotReportDiagnostic(
         string statement,
