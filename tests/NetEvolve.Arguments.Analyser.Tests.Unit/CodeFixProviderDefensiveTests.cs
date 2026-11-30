@@ -1,4 +1,4 @@
-namespace NetEvolve.Arguments.Analyser.Tests.Unit;
+﻿namespace NetEvolve.Arguments.Analyser.Tests.Unit;
 
 using System.Threading;
 using Microsoft.CodeAnalysis.CodeFixes;
