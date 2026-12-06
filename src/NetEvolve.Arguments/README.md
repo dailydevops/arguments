@@ -503,6 +503,20 @@ public void SetUserId(Guid userId)
 }
 ```
 
+#### ThrowIfNullOrEmpty (Guid?)
+
+Validates that a nullable GUID is neither `null` nor `Guid.Empty`. Throws `ArgumentNullException` for `null` and `ArgumentException` for `Guid.Empty`.
+
+```csharp
+public void SetOwnerId(Guid? ownerId)
+{
+    ArgumentException.ThrowIfNullOrEmpty(ownerId);
+    // ownerId is guaranteed to have a value that is not Guid.Empty
+}
+```
+
+This overload has a lower `[OverloadResolutionPriority]` than the other `ThrowIfNullOrEmpty` overloads, so `ThrowIfNullOrEmpty(null)` still binds to the `string` overload. For a non-nullable `Guid`, prefer `ThrowIfEmptyGuid`.
+
 ### Backward Compatible Argument Class (Obsolete)
 
 For projects migrating from older codebases, the `Argument` class provides backward-compatible helper methods. These are marked as obsolete and delegate to the modern exception polyfills.
