@@ -40,7 +40,7 @@ public sealed class ThrowIfInPastOrFutureAnalyzer : DiagnosticAnalyzer
         context.RegisterCompilationStartAction(OnCompilationStart);
     }
 
-    /// <summary>Registers the syntax-node action only where <see cref="TimeProvider"/> exists, i.e. where NetEvolve.Arguments provides the throw-helpers (.NET 8+).</summary>
+    /// <summary>Registers the syntax-node action only where <c>System.TimeProvider</c> exists, i.e. where NetEvolve.Arguments provides the throw-helpers (.NET 8+).</summary>
     /// <param name="context">The compilation-start context supplied by the Roslyn analyzer driver.</param>
     private static void OnCompilationStart(CompilationStartAnalysisContext context)
     {
@@ -111,7 +111,7 @@ public sealed class ThrowIfInPastOrFutureAnalyzer : DiagnosticAnalyzer
     /// <param name="condition">The <see langword="if"/> statement's condition expression.</param>
     /// <param name="semanticModel">The semantic model used to resolve the clock and the value's type.</param>
     /// <param name="cancellationToken">The token used to cancel semantic-model lookups.</param>
-    /// <param name="comparison">When this method returns <see langword="true"/>, the helper name, the checked value and the optional <see cref="TimeProvider"/> expression; otherwise, <see langword="null"/>.</param>
+    /// <param name="comparison">When this method returns <see langword="true"/>, the helper name, the checked value and the optional <c>System.TimeProvider</c> expression; otherwise, <see langword="null"/>.</param>
     /// <returns><see langword="true"/> if <paramref name="condition"/> is a recognized shape; otherwise, <see langword="false"/>.</returns>
     internal static bool TryGetComparison(
         ExpressionSyntax condition,
@@ -176,7 +176,7 @@ public sealed class ThrowIfInPastOrFutureAnalyzer : DiagnosticAnalyzer
     /// <param name="expression">The expression to test.</param>
     /// <param name="semanticModel">The semantic model used to resolve symbols.</param>
     /// <param name="cancellationToken">The token used to cancel semantic-model lookups.</param>
-    /// <param name="clock">When this method returns <see langword="true"/>, the clock's value type and the <see cref="TimeProvider"/> expression (<see langword="null"/> for the static clocks).</param>
+    /// <param name="clock">When this method returns <see langword="true"/>, the clock's value type and the <c>System.TimeProvider</c> expression (<see langword="null"/> for the static clocks).</param>
     /// <returns><see langword="true"/> if <paramref name="expression"/> is a recognized UTC clock; otherwise, <see langword="false"/>.</returns>
     private static bool TryGetClock(
         ExpressionSyntax expression,
@@ -237,7 +237,7 @@ public sealed class ThrowIfInPastOrFutureAnalyzer : DiagnosticAnalyzer
         return false;
     }
 
-    /// <summary>Determines whether an expression is a parameterless <c>GetUtcNow()</c> call on a <see cref="TimeProvider"/>.</summary>
+    /// <summary>Determines whether an expression is a parameterless <c>GetUtcNow()</c> call on a <c>System.TimeProvider</c>.</summary>
     /// <param name="expression">The expression to test.</param>
     /// <param name="semanticModel">The semantic model used to resolve symbols.</param>
     /// <param name="cancellationToken">The token used to cancel semantic-model lookups.</param>
