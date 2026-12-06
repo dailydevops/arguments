@@ -212,6 +212,24 @@ public void ProcessLegacy(ArrayList items)
 
 The collection overloads of `ThrowIfNullOrEmpty`, `ThrowIfCountGreaterThan`, `ThrowIfCountLessThan` and `ThrowIfCountOutOfRange` are ranked with `[OverloadResolutionPriority]`, so the most specific overload is always chosen: `T[]` > `ICollection<T>` > `IReadOnlyCollection<T>` > `IEnumerable<T>` > `IEnumerable`.
 
+#### ThrowIfEmpty (Spans)
+
+Validates that a `Span<T>` or `ReadOnlySpan<T>` is not empty. Spans cannot be `null`, so the method is named `ThrowIfEmpty`. Available on .NET 6.0 and later only (no `System.Memory` dependency on older frameworks).
+
+```csharp
+public void Process(ReadOnlySpan<byte> payload)
+{
+    ArgumentException.ThrowIfEmpty(payload);
+}
+
+public void ProcessText(string text)
+{
+    ArgumentException.ThrowIfEmpty(text.AsSpan()); // string needs AsSpan(), T cannot be inferred from string
+}
+```
+
+Arrays bind to the span overloads with C# 14 or later; existing `ThrowIfNullOrEmpty` call sites are not affected.
+
 #### ThrowIfCountGreaterThan
 
 Validates that a collection does not exceed a maximum count.
