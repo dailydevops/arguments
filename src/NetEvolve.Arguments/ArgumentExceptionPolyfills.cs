@@ -889,5 +889,31 @@ public static class ArgumentExceptionPolyfills
                 throw new ArgumentException("The GUID cannot be empty.", paramName);
             }
         }
+
+        /// <summary>Throws an exception if <paramref name="argument"/> is <see langword="null"/> or equal to <see cref="Guid.Empty"/>.</summary>
+        /// <param name="argument">The nullable GUID argument to validate as non-<see langword="null"/> and non-empty.</param>
+        /// <param name="paramName">The name of the parameter with which <paramref name="argument"/> corresponds.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="argument"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentException"><paramref name="argument"/> is equal to <see cref="Guid.Empty"/>.</exception>
+        /// <remarks>
+        /// The overload ranks below the other <c>ThrowIfNullOrEmpty</c> overloads, so a <see langword="null"/> literal keeps binding to the <see cref="string"/> overload.
+        /// For a non-nullable <see cref="Guid"/>, prefer <c>ThrowIfEmptyGuid</c>.
+        /// </remarks>
+        [OverloadResolutionPriority(-1)]
+        public static void ThrowIfNullOrEmpty(
+            [NotNull] Guid? argument,
+            [CallerArgumentExpression(nameof(argument))] string? paramName = null
+        )
+        {
+            if (argument is null)
+            {
+                throw new ArgumentNullException(paramName);
+            }
+
+            if (argument.Value == Guid.Empty)
+            {
+                throw new ArgumentException("The GUID cannot be empty.", paramName);
+            }
+        }
     }
 }
