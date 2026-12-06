@@ -8,7 +8,7 @@ A Roslyn analyzer and code-fix package that promotes usage of [NetEvolve.Argumen
 
 ## Features
 
-- **10 analyzer rules (NEA0001-NEA0010)** - Covers null checks, string/collection validation, numeric ranges, `Guid`, and disposed-object checks
+- **12 analyzer rules (NEA0001-NEA0012)** - Covers null checks, string/collection validation, numeric ranges, `Guid`, UTC time comparisons, and disposed-object checks
 - **Works everywhere** - Unlike the built-in Roslyn rules, these analyzers fire regardless of target framework, since [NetEvolve.Arguments](https://www.nuget.org/packages/NetEvolve.Arguments/) polyfills the throw-helper APIs on frameworks that predate them
 - **No duplicate diagnostics** - Rules that mirror a built-in CA rule (NEA0001, NEA0002, NEA0003, NEA0005) automatically stay silent once the compilation already exposes the real BCL member, so CA1510/CA1511/CA1512/CA1513 take over seamlessly
 - **One-click code fixes** - Every diagnostic ships with a code fix that rewrites the offending `if` block in place, usable per-occurrence or via Fix All in Document/Project/Solution scope
@@ -74,6 +74,7 @@ Each rule has a dedicated documentation page with the full list of recognized sh
 | [NEA0008](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0008.md) | Use ArgumentException.ThrowIfContainsWhiteSpace          | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
 | [NEA0009](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0009.md) | Use ArgumentException.ThrowIfEmptyGuid                   | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
 | [NEA0010](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0010.md) | Use ArgumentException.ThrowIfNullOrEmpty for collections | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
+| [NEA0012](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0012.md) | Use ArgumentOutOfRangeException.ThrowIfInPast/ThrowIfInFuture | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
 
 ### Example: NEA0001 (null check)
 
