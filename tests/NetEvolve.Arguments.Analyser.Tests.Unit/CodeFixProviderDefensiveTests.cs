@@ -16,6 +16,7 @@ public sealed class CodeFixProviderDefensiveTests
         """;
 
     [Test]
+    [Arguments(typeof(ThrowIfContainsDuplicatesCodeFixProvider))]
     [Arguments(typeof(ThrowIfCountCodeFixProvider))]
     [Arguments(typeof(ThrowIfLengthCodeFixProvider))]
     [Arguments(typeof(ThrowIfNullOrEmptyCodeFixProvider))]

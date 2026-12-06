@@ -74,6 +74,7 @@ Each rule has a dedicated documentation page with the full list of recognized sh
 | [NEA0008](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0008.md) | Use ArgumentException.ThrowIfContainsWhiteSpace          | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
 | [NEA0009](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0009.md) | Use ArgumentException.ThrowIfEmptyGuid                   | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
 | [NEA0010](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0010.md) | Use ArgumentException.ThrowIfNullOrEmpty for collections | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
+| [NEA0011](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0011.md) | Use ArgumentException.ThrowIfContainsDuplicates          | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
 | [NEA0012](https://github.com/dailydevops/arguments/blob/main/docs/analysers/NEA0012.md) | Use ArgumentOutOfRangeException.ThrowIfInPast/ThrowIfInFuture | _(NetEvolve.Arguments-only, no CA equivalent)_                                               |
 
 ### Example: NEA0001 (null check)

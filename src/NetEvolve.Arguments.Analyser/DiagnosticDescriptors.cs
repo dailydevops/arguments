@@ -129,6 +129,18 @@ internal static class DiagnosticDescriptors
         helpLinkUri: $"{HelpLinkBase}/NEA0010.md"
     );
 
+    /// <summary>NEA0011: reports a LINQ duplicate-check-then-throw pattern that can be replaced by <c>ArgumentException.ThrowIfContainsDuplicates</c>.</summary>
+    public static readonly DiagnosticDescriptor ThrowIfContainsDuplicates = new(
+        id: "NEA0011",
+        title: "Use ArgumentException.ThrowIfContainsDuplicates",
+        messageFormat: "Use 'ArgumentException.ThrowIfContainsDuplicates({0})' instead of the explicit duplicate check and throw",
+        category: "Maintainability",
+        defaultSeverity: DiagnosticSeverity.Info,
+        isEnabledByDefault: true,
+        description: "A LINQ-based duplicate check that throws ArgumentException can be replaced by the ArgumentException.ThrowIfContainsDuplicates throw-helper provided by NetEvolve.Arguments.",
+        helpLinkUri: $"{HelpLinkBase}/NEA0011.md"
+    );
+
     /// <summary>NEA0012: reports a UTC-now-comparison-then-throw pattern that can be replaced by <c>ArgumentOutOfRangeException.ThrowIfInPast</c> or <c>ThrowIfInFuture</c>.</summary>
     public static readonly DiagnosticDescriptor ThrowIfInPastOrFuture = new(
         id: "NEA0012",
