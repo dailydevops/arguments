@@ -158,9 +158,25 @@ public static class ArgumentExceptionPolyfills
         /// <param name="argument">The span argument to validate as non-empty.</param>
         /// <param name="paramName">The name of the parameter with which <paramref name="argument"/> corresponds.</param>
         /// <exception cref="ArgumentException"><paramref name="argument"/> is empty.</exception>
-        /// <remarks>Spans cannot be <see langword="null"/>, hence the name differs from the <c>ThrowIfNullOrEmpty</c> family. Arrays bind to the span overloads with C# 14 or later. A <see cref="string"/> does not infer <typeparamref name="T"/>; use <c>value.AsSpan()</c> or <c>ThrowIfNullOrEmpty</c>.</remarks>
+        /// <remarks>Spans cannot be <see langword="null"/>, hence the name differs from the <c>ThrowIfNullOrEmpty</c> family. Arrays bind to the span overloads with C# 14 or later. A <see cref="string"/> binds to the <see cref="ReadOnlySpan{T}"/> of <see cref="char"/> overload.</remarks>
         public static void ThrowIfEmpty<T>(
             ReadOnlySpan<T> argument,
+            [CallerArgumentExpression(nameof(argument))] string? paramName = null
+        )
+        {
+            if (argument.IsEmpty)
+            {
+                throw new ArgumentException("The span cannot be empty.", paramName);
+            }
+        }
+
+        /// <summary>Throws an exception if <paramref name="argument"/> is empty.</summary>
+        /// <param name="argument">The character span, or <see cref="string"/> (implicitly converted), to validate as non-empty.</param>
+        /// <param name="paramName">The name of the parameter with which <paramref name="argument"/> corresponds.</param>
+        /// <exception cref="ArgumentException"><paramref name="argument"/> is empty.</exception>
+        /// <remarks>Makes <c>ThrowIfEmpty(string)</c> bind, as <c>T</c> cannot be inferred from a <see cref="string"/>. A <see langword="null"/> string is treated as empty; use <c>ThrowIfNullOrEmpty</c> to throw <see cref="ArgumentNullException"/>.</remarks>
+        public static void ThrowIfEmpty(
+            ReadOnlySpan<char> argument,
             [CallerArgumentExpression(nameof(argument))] string? paramName = null
         )
         {

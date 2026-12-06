@@ -224,7 +224,7 @@ public void Process(ReadOnlySpan<byte> payload)
 
 public void ProcessText(string text)
 {
-    ArgumentException.ThrowIfEmpty(text.AsSpan()); // string needs AsSpan(), T cannot be inferred from string
+    ArgumentException.ThrowIfEmpty(text); // binds to the ReadOnlySpan<char> overload; null is treated as empty
 }
 ```
 

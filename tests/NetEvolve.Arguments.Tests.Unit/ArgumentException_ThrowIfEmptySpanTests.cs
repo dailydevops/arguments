@@ -76,24 +76,35 @@ public sealed class ArgumentException_ThrowIfEmptySpanTests
     }
 
     [Test]
-    public void ThrowIfEmpty_StringAsSpan_WhenEmpty_ThrowsArgumentException()
+    public void ThrowIfEmpty_String_WhenEmpty_ThrowsArgumentException()
     {
         void Act()
         {
             var argument = string.Empty;
-            ArgumentException.ThrowIfEmpty(argument.AsSpan());
+            ArgumentException.ThrowIfEmpty(argument);
         }
 
-        _ = Assert.Throws<ArgumentException>("argument.AsSpan()", Act);
+        _ = Assert.Throws<ArgumentException>("argument", Act);
     }
 
     [Test]
-    public void ThrowIfEmpty_StringAsSpan_WhenNotEmpty_DoesNotThrow()
+    public void ThrowIfEmpty_String_WhenNotEmpty_DoesNotThrow()
     {
         var argument = "a";
 
-        ArgumentException.ThrowIfEmpty(argument.AsSpan());
+        ArgumentException.ThrowIfEmpty(argument);
     }
+
+    [Test]
+    public void ThrowIfEmpty_StringLiteral_WhenNotEmpty_DoesNotThrow() => ArgumentException.ThrowIfEmpty("a");
+
+    [Test]
+    public void ThrowIfEmpty_StringLiteral_WhenEmpty_ThrowsWithLiteralAsParamName() =>
+        _ = Assert.Throws<ArgumentException>("\"\"", () => ArgumentException.ThrowIfEmpty(""));
+
+    [Test]
+    public void ThrowIfEmpty_String_WhenParamNameIsGiven_UsesIt() =>
+        _ = Assert.Throws<ArgumentException>("custom", () => ArgumentException.ThrowIfEmpty(string.Empty, "custom"));
 
     [Test]
     public void ThrowIfNullOrEmpty_ArrayAndString_KeepBindingToExistingOverloads()
