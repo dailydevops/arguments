@@ -357,6 +357,43 @@ public static class ArgumentOutOfRangeExceptionPolyfills
             }
         }
 
+        /// <summary>Throws an <see cref="ArgumentOutOfRangeException"/> if <paramref name="value"/> is not a defined member of <typeparamref name="TEnum"/>.</summary>
+        /// <typeparam name="TEnum">The enum type to validate against.</typeparam>
+        /// <param name="value">The enum argument to validate as a defined member.</param>
+        /// <param name="paramName">The name of the parameter with which <paramref name="value"/> corresponds.</param>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="value"/> is not a defined member of <typeparamref name="TEnum"/>.</exception>
+        /// <remarks>
+        /// <para>
+        /// <b>[Flags] enums:</b> this guard is intended for non-flags enums. For a <see cref="FlagsAttribute"/> enum, combinations
+        /// of flags that are not declared explicitly as a member are reported as undefined.
+        /// </para>
+        /// <para>
+        /// <b>Versioning:</b> use this guard only for enums owned by the calling code. If the enum comes from another assembly,
+        /// a newer version may add members that pass this check although the calling code does not handle them;
+        /// prefer explicit checks (for example a <see langword="switch"/> with a default branch) in that case.
+        /// </para>
+        /// </remarks>
+        public static void ThrowIfNotDefined<TEnum>(
+            TEnum value,
+            [Runtime.CompilerServices.CallerArgumentExpression(nameof(value))] string? paramName = null
+        )
+            where TEnum : struct, Enum
+        {
+#if NET6_0_OR_GREATER
+            var isDefined = Enum.IsDefined(value);
+#else
+            var isDefined = EnumDefinedValues<TEnum>.Values.Contains(value);
+#endif
+            if (!isDefined)
+            {
+                throw new ArgumentOutOfRangeException(
+                    paramName,
+                    value,
+                    $"Value '{value}' is not defined in enum {typeof(TEnum).Name}."
+                );
+            }
+        }
+
 #if NET8_0_OR_GREATER
         /// <summary>Throws an <see cref="ArgumentOutOfRangeException"/> if <paramref name="value"/> is in the past relative to the current date.</summary>
         /// <param name="value">The <see cref="DateOnly"/> argument to validate as not in the past.</param>
@@ -491,4 +528,14 @@ public static class ArgumentOutOfRangeExceptionPolyfills
         }
 #endif
     }
+
+#if !NET6_0_OR_GREATER
+    private static class EnumDefinedValues<TEnum>
+        where TEnum : struct, Enum
+    {
+        internal static readonly System.Collections.Generic.HashSet<TEnum> Values = new(
+            (TEnum[])Enum.GetValues(typeof(TEnum))
+        );
+    }
+#endif
 }

@@ -116,6 +116,19 @@ public void SetTimeout(int milliseconds)
 }
 ```
 
+**Enum validation:**
+
+```csharp
+using System;
+
+public void SetColor(Color color)
+{
+    ArgumentOutOfRangeException.ThrowIfNotDefined(color);
+}
+```
+
+`ThrowIfNotDefined` is intended for non-flags enums owned by the calling code. For `[Flags]` enums, combinations that are not declared explicitly are reported as undefined. For enums from other assemblies, prefer explicit checks, because a newer version of that assembly may add members that pass this check but are not handled by your code.
+
 **Object disposal validation:**
 
 ```csharp
