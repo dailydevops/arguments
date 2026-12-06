@@ -3,7 +3,7 @@
 using Microsoft.CodeAnalysis;
 
 // Stryker disable once String, Boolean : static initialiser mutants cannot be attributed by the MTP runner (Stryker 5.0.0) and stay Pending
-/// <summary>Holds the <see cref="DiagnosticDescriptor"/> for every rule (NEA0001-NEA0010) exposed by this analyzer package.</summary>
+/// <summary>Holds the <see cref="DiagnosticDescriptor"/> for every rule (NEA0001-NEA0012) exposed by this analyzer package.</summary>
 internal static class DiagnosticDescriptors
 {
     /// <summary>The base URL under which every rule's Markdown documentation page is published.</summary>
@@ -139,5 +139,17 @@ internal static class DiagnosticDescriptors
         isEnabledByDefault: true,
         description: "A LINQ-based duplicate check that throws ArgumentException can be replaced by the ArgumentException.ThrowIfContainsDuplicates throw-helper provided by NetEvolve.Arguments.",
         helpLinkUri: $"{HelpLinkBase}/NEA0011.md"
+    );
+
+    /// <summary>NEA0012: reports a UTC-now-comparison-then-throw pattern that can be replaced by <c>ArgumentOutOfRangeException.ThrowIfInPast</c> or <c>ThrowIfInFuture</c>.</summary>
+    public static readonly DiagnosticDescriptor ThrowIfInPastOrFuture = new(
+        id: "NEA0012",
+        title: "Use ArgumentOutOfRangeException.ThrowIfInPast/ThrowIfInFuture",
+        messageFormat: "Use 'ArgumentOutOfRangeException.{0}({1})' instead of the explicit UTC time comparison and throw",
+        category: "Maintainability",
+        defaultSeverity: DiagnosticSeverity.Info,
+        isEnabledByDefault: true,
+        description: "A comparison against DateTime.UtcNow, DateTimeOffset.UtcNow or TimeProvider.GetUtcNow() that throws ArgumentOutOfRangeException can be replaced by the ArgumentOutOfRangeException.ThrowIfInPast/ThrowIfInFuture throw-helper provided by NetEvolve.Arguments on .NET 8 and later.",
+        helpLinkUri: $"{HelpLinkBase}/NEA0012.md"
     );
 }
