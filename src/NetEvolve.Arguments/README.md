@@ -752,6 +752,10 @@ Contributions are welcome! Please read the [Contributing Guidelines](https://git
 - **Issues**: Report bugs or request features on [GitHub Issues](https://github.com/dailydevops/arguments/issues)
 - **Documentation**: Read the full documentation at [https://github.com/dailydevops/arguments](https://github.com/dailydevops/arguments)
 
+## Further reading
+
+- [Modern Defensive Programming with Throw Helpers](https://daily-devops.net/posts/modern-defensive-programming/): background on throw helpers in .NET
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](https://github.com/dailydevops/arguments/blob/main/LICENSE) file for details.
