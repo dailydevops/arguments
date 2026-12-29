@@ -248,6 +248,10 @@ This project uses [GitVersion](https://gitversion.net/) for automated semantic v
 - **Documentation**: Read the full documentation in this repository
 - **NuGet**: Download the package from [NuGet.org](https://www.nuget.org/packages/NetEvolve.Arguments/)
 
+## Further reading
+
+- [Modern Defensive Programming with Throw Helpers](https://daily-devops.net/posts/modern-defensive-programming/): background on throw helpers in .NET
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](https://github.com/dailydevops/arguments/blob/main/LICENSE) file for details.
