@@ -24,6 +24,6 @@
     <PackageVersion Include="NetEvolve.Extensions.TUnit" Version="4.0.28" />
     <PackageVersion Include="Polyfill" Version="12.2.0" />
     <PackageVersion Include="TUnit" Version="1.96.0" />
-    <PackageVersion Include="Verify.TUnit" Version="33.9.4" />
+    <PackageVersion Include="Verify.TUnit" Version="33.10.0" />
   </ItemGroup>
 </Project>
